@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ask · SearchPlant</title>
+  <meta name="description" content="Ask questions about 15 medicinal plants of Bangladesh in English or Bangla.">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="SearchPlant home">
+        <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17241e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19l8-8"/></svg></span>
+        <span class="brand-name">Search<em>Plant</em></span>
+      </a>
+      <nav class="nav"><a href="./">Identify</a><a href="chat.html" aria-current="page">Ask</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap chat-page">
+    <aside class="slab side">
+      <h3>The 15 plants</h3>
+      <p>Pick a plant to browse its sections, or just type a question — English or বাংলা.</p>
+      <div class="plant-list" id="plantList"></div>
+    </aside>
+
+    <section class="slab chat" aria-label="Plant assistant">
+      <div class="chat-head">
+        <h2>Plant assistant</h2>
+        <span class="chip context-pill" id="ctx"><span id="ctxName"></span><button id="ctxClear" aria-label="Stop talking about this plant">×</button></span>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="composer" id="form">
+        <label for="q" class="sr-only">Your question</label>
+        <textarea id="q" rows="1" placeholder="Ask in English or বাংলা…" maxlength="800"></textarea>
+        <button class="btn primary" type="submit" aria-label="Send"><span id="sendIcon"></span></button>
+      </form>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>Answers come only from the SearchPlant knowledge base, with sources.</span><span>General information only — not medical advice.</span></div></footer>
+  <script type="module" src="js/chat.js"></script>
+</body>
+</html>

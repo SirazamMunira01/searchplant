@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SearchPlant — identify medicinal plants of Bangladesh</title>
+  <meta name="description" content="Photograph a leaf and identify 15 medicinal plants of Bangladesh, see why the model decided, and read uses, cautions and Bangla names.">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="SearchPlant home">
+        <span class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17241e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19l8-8"/></svg></span>
+        <span class="brand-name">Search<em>Plant</em></span>
+      </a>
+      <nav class="nav"><a href="./" aria-current="page">Identify</a><a href="chat.html">Ask</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="leaves" aria-hidden="true"><span class="leaf l0" style="left:55.7%;width:20px;height:30px;--dx:-9px;--rot:-131deg;--y:50%;animation-duration:13.3s;animation-delay:-9.2s"></span><span class="leaf l1" style="left:52.1%;width:16px;height:24px;--dx:6px;--rot:-146deg;--y:52%;animation-duration:18.4s;animation-delay:-8.2s"></span><span class="leaf l2" style="left:52.8%;width:32px;height:48px;--dx:-39px;--rot:-278deg;--y:21%;animation-duration:18.8s;animation-delay:-9.4s"></span><span class="leaf l3" style="left:29.4%;width:16px;height:24px;--dx:8px;--rot:212deg;--y:29%;animation-duration:19.9s;animation-delay:-15.4s"></span><span class="leaf l0" style="left:22.4%;width:32px;height:48px;--dx:7px;--rot:207deg;--y:63%;animation-duration:14.9s;animation-delay:-21.6s"></span><span class="leaf l1" style="left:9.8%;width:26px;height:39px;--dx:-7px;--rot:158deg;--y:80%;animation-duration:16.2s;animation-delay:-21.2s"></span><span class="leaf l2" style="left:5.8%;width:16px;height:24px;--dx:5px;--rot:207deg;--y:61%;animation-duration:17.9s;animation-delay:-12.8s"></span><span class="leaf l3" style="left:43.6%;width:32px;height:48px;--dx:31px;--rot:241deg;--y:61%;animation-duration:12.6s;animation-delay:-16.1s"></span><span class="leaf l0" style="left:29.0%;width:16px;height:24px;--dx:7px;--rot:192deg;--y:62%;animation-duration:20.9s;animation-delay:-7.6s"></span><span class="leaf l1" style="left:92.1%;width:26px;height:39px;--dx:-13px;--rot:-246deg;--y:10%;animation-duration:19.7s;animation-delay:-2.8s"></span><span class="leaf l2" style="left:22.8%;width:16px;height:24px;--dx:-10px;--rot:140deg;--y:18%;animation-duration:16.0s;animation-delay:-6.1s"></span><span class="leaf l3" style="left:11.7%;width:16px;height:24px;--dx:-6px;--rot:300deg;--y:38%;animation-duration:15.6s;animation-delay:-19.5s"></span><span class="leaf l0" style="left:93.8%;width:26px;height:39px;--dx:-31px;--rot:-158deg;--y:24%;animation-duration:14.3s;animation-delay:-10.7s"></span><span class="leaf l1" style="left:56.9%;width:40px;height:60px;--dx:-21px;--rot:-157deg;--y:39%;animation-duration:15.7s;animation-delay:-12.5s"></span><span class="leaf l2" style="left:93.3%;width:16px;height:24px;--dx:17px;--rot:-236deg;--y:77%;animation-duration:19.8s;animation-delay:-19.2s"></span><span class="leaf l3" style="left:77.8%;width:20px;height:30px;--dx:-10px;--rot:220deg;--y:13%;animation-duration:18.3s;animation-delay:-1.4s"></span><span class="leaf l0" style="left:4.7%;width:32px;height:48px;--dx:-26px;--rot:-148deg;--y:32%;animation-duration:12.5s;animation-delay:-0.0s"></span><span class="leaf l1" style="left:13.1%;width:46px;height:69px;--dx:-36px;--rot:277deg;--y:7%;animation-duration:20.7s;animation-delay:-13.5s"></span></div>
+      <div class="hero-copy">
+        <span class="eyebrow mono">Herbarium · 15 medicinal species · Bangladesh</span>
+        <h1>Photograph a leaf. <em>Know the plant</em> before you use it.</h1>
+        <p class="lead">SearchPlant identifies fifteen medicinal plants from a single photo, shows which part of the leaf drove the decision, and lays out uses, cautions and the Bangla name side by side.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#scan">Start identifying</a>
+          <a class="btn" href="chat.html">Ask about a plant</a>
+        </div>
+        <p class="hero-note"><span style="width:18px;display:inline-block" id="lockIcon"></span>Runs on the research notebook when it is live, otherwise privately on your device.</p>
+      </div>
+    </section>
+
+    <section id="scan" class="slab panel" data-tilt>
+      <div class="drop" id="drop">
+        <span class="mono">Step 1 · add a photo</span>
+        <h2>Upload a leaf photo or take one now</h2>
+        <p>Fill the frame with leaves, in daylight, and keep it sharp.</p>
+        <div class="row">
+          <label class="btn primary"><span id="iconUpload"></span>Upload photo<input id="fileInput" type="file" accept="image/*" class="sr-only"></label>
+          <label class="btn warm"><span id="iconCamera"></span>Take photo<input id="cameraInput" type="file" accept="image/*" capture="environment" class="sr-only"></label>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="result" hidden></section>
+
+    <nav class="sec-nav" id="secNav" hidden aria-label="Plant information sections"></nav>
+    <section class="sections" id="sections" hidden></section>
+
+    <section class="recent" id="recent" hidden>
+      <h3>Your recent scans</h3>
+      <div class="recent-row" id="recentRow"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>SearchPlant · MobileNetV3 classifier with Grad-CAM explanations</span><span>General information only — not medical advice.</span></div></footer>
+
+  <script src="vendor/ort/ort.wasm.min.js"></script>
+  <script type="module" src="js/detect.js"></script>
+</body>
+</html>
