@@ -316,6 +316,45 @@ async function saveCard(plant) {
 // ---------- wire up ----------
 $("#iconUpload").outerHTML = ICONS.upload; $("#iconCamera").outerHTML = ICONS.camera; $("#lockIcon").innerHTML = ICONS.lock;
 for (const id of ["#fileInput", "#cameraInput"]) $(id).addEventListener("change", (e) => { analyse(e.target.files[0]); e.target.value = ""; });
+
+// ---------- in-page camera ----------
+// Opening the phone's camera app sends the browser to the background, and Android often closes the tab to free
+// memory, so the photo is lost. Here the photo is taken inside the page (getUserMedia); the old file input with
+// capture="environment" is only a fallback for browsers without camera access.
+let camStream = null, camFacing = "environment";
+async function startCamera() {
+  camStream = await navigator.mediaDevices.getUserMedia({
+    audio: false, video: { facingMode: { ideal: camFacing }, width: { ideal: 1920 }, height: { ideal: 1920 } },
+  });
+  const v = $("#camVideo"); v.srcObject = camStream; await v.play().catch(() => {});
+}
+function stopCamera() { camStream?.getTracks().forEach((t) => t.stop()); camStream = null; }
+function closeCamera() { stopCamera(); $("#cam").hidden = true; document.body.style.overflow = ""; }
+async function openCamera() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.isSecureContext) { $("#cameraInput").click(); return; }
+  $("#cam").hidden = false; document.body.style.overflow = "hidden";
+  try { await startCamera(); }
+  catch (e) {
+    closeCamera();
+    setStatus(e && e.name === "NotAllowedError"
+      ? "Camera access was blocked. Allow the camera for this site in your browser settings, or use <b>Upload photo</b>."
+      : "The camera could not be started on this device. Please use <b>Upload photo</b>.");
+  }
+}
+$("#cameraBtn").addEventListener("click", openCamera);
+$("#camCancel").addEventListener("click", closeCamera);
+$("#camFlip").addEventListener("click", async () => {
+  camFacing = camFacing === "environment" ? "user" : "environment";
+  stopCamera(); try { await startCamera(); } catch { closeCamera(); }
+});
+$("#camShot").addEventListener("click", () => {
+  const v = $("#camVideo"); if (!v.videoWidth) return;
+  const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  c.toBlob((b) => { closeCamera(); if (b) analyse(new File([b], "camera.jpg", { type: "image/jpeg" })); }, "image/jpeg", 0.92);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#cam").hidden) closeCamera(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && camStream) closeCamera(); });
 const drop = $("#drop");
 ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
@@ -331,5 +370,6 @@ registerSW();
 // warm up the model in the background so the first photo is fast
 getServer().then((srv) => {
   renderResearch();
-  if (!srv) (window.requestIdleCallback || setTimeout)(() => getSession().catch((e) => setStatus(`<span style="color:var(--danger)">Could not load the model: ${esc(e.message)}</span>`)));
+  // phones: load the model only when a photo arrives, so the page stays light while the photo picker is open
+  if (!srv && !matchMedia("(pointer: coarse)").matches) (window.requestIdleCallback || setTimeout)(() => getSession().catch((e) => setStatus(`<span style="color:var(--danger)">Could not load the model: ${esc(e.message)}</span>`)));
 });
